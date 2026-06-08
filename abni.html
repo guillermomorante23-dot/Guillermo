@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABNI — Alianza para el Bienestar Nutricional Infantil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --green: #3B6D11; --green-light: #EAF3DE; --green-mid: #639922;
+      --amber: #BA7517; --amber-light: #FAEEDA; --amber-mid: #EF9F27;
+      --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75;
+      --coral: #993C1D; --coral-light: #FAECE7;
+      --text: #1a1a1a; --text-muted: #666; --bg: #fff; --bg-soft: #f8f8f6; --border: rgba(0,0,0,0.1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg-soft); color: var(--text); }
+    section { padding: 3.5rem 2rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* NAV */
+    nav { background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .logo-circle { width: 38px; height: 38px; border-radius: 50%; background: var(--green-light); border: 2px solid var(--green-mid); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: var(--green); }
+    .nav-brand { font-weight: 800; font-size: 15px; color: var(--text); line-height: 1.2; }
+    .nav-brand span { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .btn-nav { background: var(--green-mid); color: #fff; padding: 7px 18px; border-radius: 20px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; }
+    .btn-nav:hover { background: var(--green); }
+    .nav-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text); }
+
+    /* HERO */
+    .hero { background: linear-gradient(160deg, #EAF3DE 0%, #E1F5EE 60%, #FAEEDA 100%); padding: 4.5rem 2rem 3.5rem; text-align: center; }
+    .hero-tag { display: inline-block; background: var(--green-light); border: 1px solid var(--green-mid); color: var(--green); font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem; letter-spacing: .5px; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 1rem; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .hero h1 em { font-family: 'Lora', serif; font-style: italic; color: var(--green); }
+    .hero-sub { font-size: 1.05rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 2rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--green-mid); color: #fff; padding: 12px 28px; border-radius: 25px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: .2s; }
+    .btn-primary:hover { background: var(--green); }
+    .btn-secondary { background: transparent; color: var(--green); padding: 12px 28px; border-radius: 25px; border: 2px solid var(--green-mid); font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: .2s; }
+    .btn-secondary:hover { background: var(--green-light); }
+    .hero-stats { display: flex; justify-content: center; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--green); }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* SECCIONES */
+    .section-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 12px; margin-bottom: .75rem; letter-spacing: .5px; }
+    .tag-teal { background: var(--teal-light); color: var(--teal); }
+    .tag-green { background: var(--green-light); color: var(--green); }
+    .tag-amber { background: var(--amber-light); color: var(--amber); }
+    .tag-coral { background: var(--coral-light); color: var(--coral); }
+    .section-title { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; color: var(--text); margin-bottom: .75rem; }
+    .section-sub { color: var(--text-muted); font-size: 1rem; line-height: 1.7; max-width: 600px; }
+
+    /* MISIÓN */
+    .mision { background: #fff; }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .value-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .value-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: .75rem; font-size: 20px; }
+    .value-card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .value-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* PROGRAMAS */
+    .programas { background: var(--green-light); }
+    .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .prog-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: .2s; }
+    .prog-card:hover { border-color: var(--green-mid); }
+    .prog-num { font-size: 11px; font-weight: 700; color: var(--green-mid); letter-spacing: .5px; margin-bottom: .5rem; }
+    .prog-card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
+    .prog-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .prog-tag { display: inline-block; background: var(--green-light); color: var(--green); font-size: 11px; padding: 3px 10px; border-radius: 10px; margin-top: .75rem; font-weight: 600; }
+
+    /* BLOG */
+    .blog { background: #fff; }
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .news-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .news-img { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .news-body { padding: 1rem; }
+    .news-date { font-size: 11px; color: var(--text-muted); margin-bottom: .4rem; }
+    .news-card h4 { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.4; margin-bottom: .4rem; }
+    .news-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .news-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--green); font-weight: 600; margin-top: .6rem; cursor: pointer; text-decoration: none; }
+
+    /* DONACIONES */
+    .donaciones { background: linear-gradient(135deg, #FAEEDA 0%, #FFF8EE 100%); text-align: center; }
+    .don-amounts { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .don-btn { background: #fff; border: 2px solid var(--amber-mid); color: var(--amber); padding: 10px 22px; border-radius: 20px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: .2s; }
+    .don-btn:hover, .don-btn.active { background: var(--amber-mid); color: #fff; }
+    .don-cta { background: var(--amber-mid); color: #fff; padding: 13px 36px; border-radius: 25px; border: none; font-size: 16px; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; margin-top: .5rem; transition: .2s; }
+    .don-cta:hover { background: var(--amber); }
+    .don-note { font-size: 12px; color: var(--text-muted); margin-top: 1rem; }
+
+    /* EQUIPO */
+    .equipo { background: #fff; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .team-card { text-align: center; padding: 1.25rem; border: 1px solid var(--border); border-radius: 12px; }
+    .team-avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto .75rem; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+    .team-card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .team-card p { font-size: 12px; color: var(--text-muted); }
+
+    /* CONTACTO */
+    .contacto { background: var(--teal-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+    .contact-info p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; }
+    .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: .75rem; }
+    .contact-icon { width: 34px; height: 34px; border-radius: 8px; background: #fff; border: 1px solid var(--teal-mid); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--teal); flex-shrink: 0; }
+    .contact-text { font-size: 13px; color: var(--text-muted); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid rgba(0,0,0,0.15); border-radius: 8px; font-size: 14px; font-family: 'Nunito', sans-serif; background: #fff; color: var(--text); outline: none; transition: .2s; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--teal-mid); }
+    .form-group textarea { height: 90px; resize: none; }
+    .btn-contact { background: var(--teal-mid); color: #fff; padding: 10px 24px; border-radius: 20px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: .2s; }
+    .btn-contact:hover { background: var(--teal); }
+
+    /* FOOTER */
+    footer { background: #fff; border-top: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center; }
+    footer p { font-size: 12px; color: var(--text-muted); }
+    footer strong { color: var(--green); }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 65px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 2rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-circle">AB</div>
+    <div class="nav-brand">ABNI<span>Bienestar Nutricional Infantil</span></div>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#mision">Misión</a>
+    <a href="#programas">Programas</a>
+    <a href="#blog">Noticias</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#contacto">Contacto</a>
+    <button class="btn-nav" onclick="document.getElementById('donaciones').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-heart"></i> Donar
+    </button>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú">
+    <i class="ti ti-menu-2"></i>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="hero-tag"><i class="ti ti-leaf"></i> Nutrición · Salud · Futuro</div>
+  <h1>Cada niño merece<br><em>crecer sano y bien nutrido</em></h1>
+  <p class="hero-sub">Trabajamos junto a familias y comunidades para garantizar que la nutrición infantil deje de ser un privilegio y se convierta en un derecho real.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('donaciones').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-heart"></i> Quiero donar
+    </button>
+    <button class="btn-secondary" onclick="document.getElementById('programas').scrollIntoView({behavior:'smooth'})">
+      Conoce nuestro trabajo
+    </button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">4,200+</div><div class="stat-label">Niños atendidos</div></div>
+    <div class="stat"><div class="stat-num">38</div><div class="stat-label">Comunidades</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Años de labor</div></div>
+    <div class="stat"><div class="stat-num">97%</div><div class="stat-label">Casos mejorados</div></div>
+  </div>
+</div>
+
+<!-- MISIÓN -->
+<section class="mision" id="mision">
+  <div class="container">
+    <div class="section-tag tag-teal">Nuestra misión</div>
+    <h2 class="section-title">Creemos en un mundo donde ningún niño sufra por <em style="font-family:'Lora',serif;font-style:italic;color:var(--teal);">hambre o desnutrición</em></h2>
+    <p class="section-sub">ABNI nace del convencimiento de que la salud infantil es el cimiento de toda sociedad. Combinamos atención médica, educación nutricional y apoyo familiar para generar cambios duraderos.</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon" style="background:#EAF3DE;"><i class="ti ti-heart" style="color:#3B6D11;font-size:20px;"></i></div>
+        <h4>Amor y cuidado</h4>
+        <p>Cada niño es tratado con dignidad y afecto en cada intervención.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:#E1F5EE;"><i class="ti ti-shield-check" style="color:#0F6E56;font-size:20px;"></i></div>
+        <h4>Evidencia científica</h4>
+        <p>Nuestros programas se basan en investigación y mejores prácticas globales.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:#FAEEDA;"><i class="ti ti-users" style="color:#BA7517;font-size:20px;"></i></div>
+        <h4>Enfoque familiar</h4>
+        <p>Involucramos a las familias como agentes de cambio y protección.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:#FAECE7;"><i class="ti ti-world" style="color:#993C1D;font-size:20px;"></i></div>
+        <h4>Impacto comunitario</h4>
+        <p>Trabajamos en red con líderes locales para soluciones sostenibles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMAS -->
+<section class="programas" id="programas">
+  <div class="container">
+    <div class="section-tag tag-green">Programas</div>
+    <h2 class="section-title">Lo que hacemos <em style="font-family:'Lora',serif;font-style:italic;color:var(--green);">cada día</em></h2>
+    <p class="section-sub">Nuestros programas abordan la nutrición infantil desde múltiples frentes: prevención, tratamiento y educación.</p>
+    <div class="prog-grid">
+      <div class="prog-card">
+        <div class="prog-num">PROGRAMA 01</div>
+        <h3><i class="ti ti-apple"></i> Nutrición en Primeros Años</h3>
+        <p>Acompañamiento a madres gestantes y niños de 0 a 5 años con controles nutricionales, suplementación y guía alimentaria.</p>
+        <span class="prog-tag">0–5 años</span>
+      </div>
+      <div class="prog-card">
+        <div class="prog-num">PROGRAMA 02</div>
+        <h3><i class="ti ti-school"></i> Escuelas Saludables</h3>
+        <p>Intervención en escuelas rurales con talleres de nutrición, huertos escolares y mejora de loncheras escolares.</p>
+        <span class="prog-tag">6–12 años</span>
+      </div>
+      <div class="prog-card">
+        <div class="prog-num">PROGRAMA 03</div>
+        <h3><i class="ti ti-stethoscope"></i> Brigadas Médicas</h3>
+        <p>Visitas periódicas a comunidades de difícil acceso con equipos médicos especializados en nutrición pediátrica.</p>
+        <span class="prog-tag">Comunidades rurales</span>
+      </div>
+      <div class="prog-card">
+        <div class="prog-num">PROGRAMA 04</div>
+        <h3><i class="ti ti-book"></i> Familias Informadas</h3>
+        <p>Talleres prácticos para padres sobre preparación de alimentos nutritivos con recursos locales y de bajo costo.</p>
+        <span class="prog-tag">Familias</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog" id="blog">
+  <div class="container">
+    <div class="section-tag tag-teal">Noticias y blog</div>
+    <h2 class="section-title">Lo <em style="font-family:'Lora',serif;font-style:italic;color:var(--teal);">último</em> de ABNI</h2>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img" style="background:#EAF3DE;">🌿</div>
+        <div class="news-body">
+          <div class="news-date">Mayo 2025</div>
+          <h4>Inauguramos nuestro huerto escolar número 20</h4>
+          <p>Niños de la comunidad de San Lorenzo ahora cultivan sus propios alimentos.</p>
+          <a href="#" class="news-link">Leer más <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" style="background:#E1F5EE;">🏥</div>
+        <div class="news-body">
+          <div class="news-date">Abril 2025</div>
+          <h4>Brigada médica atendió a 320 niños en 5 días</h4>
+          <p>Nuestro equipo llegó a zonas remotas con atención nutricional gratuita.</p>
+          <a href="#" class="news-link">Leer más <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" style="background:#FAEEDA;">📚</div>
+        <div class="news-body">
+          <div class="news-date">Marzo 2025</div>
+          <h4>Nueva guía de alimentación infantil disponible gratis</h4>
+          <p>Descarga nuestra guía práctica diseñada para familias con recursos limitados.</p>
+          <a href="#" class="news-link">Descargar <i class="ti ti-download"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONACIONES -->
+<section class="donaciones" id="donaciones">
+  <div class="container">
+    <div class="section-tag tag-amber">Donaciones</div>
+    <h2 class="section-title">Tu aporte <em style="font-family:'Lora',serif;font-style:italic;color:var(--amber);">cambia vidas</em></h2>
+    <p class="section-sub" style="margin: 0 auto 1rem; max-width: 520px;">Con tu donación mensual podemos garantizar atención continua a más niños vulnerables. Elige un monto o ingresa el tuyo.</p>
+    <div class="don-amounts">
+      <button class="don-btn" data-monto="S/ 10">S/ 10</button>
+      <button class="don-btn active" data-monto="S/ 25">S/ 25</button>
+      <button class="don-btn" data-monto="S/ 50">S/ 50</button>
+      <button class="don-btn" data-monto="S/ 100">S/ 100</button>
+      <button class="don-btn" data-monto="">Otro monto</button>
+    </div>
+    <button class="don-cta" id="donCta">❤ Donar S/ 25 al mes</button>
+    <p class="don-note"><i class="ti ti-shield-check"></i> Donación segura · Puedes cancelar en cualquier momento · Recibe comprobante</p>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo" id="equipo">
+  <div class="container">
+    <div class="section-tag tag-coral">Equipo</div>
+    <h2 class="section-title">Las personas detrás de <em style="font-family:'Lora',serif;font-style:italic;color:var(--coral);">ABNI</em></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:#EAF3DE;color:#3B6D11;">DR</div>
+        <h4>Dra. Rosa Villanueva</h4>
+        <p>Directora Ejecutiva · Pediatra nutricionista</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#E1F5EE;color:#0F6E56;">CM</div>
+        <h4>Carlos Mendoza</h4>
+        <p>Coordinador de Programas</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#FAEEDA;color:#BA7517;">LP</div>
+        <h4>Lucía Paredes</h4>
+        <p>Nutricionista clínica</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#FAECE7;color:#993C1D;">AT</div>
+        <h4>Andrés Torres</h4>
+        <p>Comunicaciones y alianzas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="container">
+    <div class="section-tag tag-teal">Contacto</div>
+    <h2 class="section-title">¿Quieres <em style="font-family:'Lora',serif;font-style:italic;color:var(--teal);">sumarte</em>?</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Estamos abiertos a voluntarios, alianzas institucionales, donantes y a cualquier persona que quiera contribuir a la nutrición infantil.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ti ti-mail"></i></div>
+          <div class="contact-text">contacto@abni.org.pe</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ti ti-phone"></i></div>
+          <div class="contact-text">+51 (01) 234-5678</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ti ti-map-pin"></i></div>
+          <div class="contact-text">Lima, Perú · Trabajamos en todo el país</div>
+        </div>
+      </div>
+      <div>
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre completo" /></div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="tu@correo.com" /></div>
+        <div class="form-group"><label>Mensaje</label><textarea placeholder="Cuéntanos cómo quieres colaborar..."></textarea></div>
+        <button class="btn-contact">Enviar mensaje <i class="ti ti-send"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>ABNI</strong> — Alianza para el Bienestar Nutricional Infantil · Hecho con amor por la infancia peruana</p>
+</footer>
+
+<script>
+  // Menú móvil
+  document.getElementById('navToggle').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Donaciones
+  document.querySelectorAll('.don-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.don-btn').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      var monto = this.getAttribute('data-monto');
+      var cta = document.getElementById('donCta');
+      cta.textContent = monto ? '❤ Donar ' + monto + ' al mes' : '❤ Ingresar mi monto';
+    });
+  });
+</script>
+
+</body>
+</html>
